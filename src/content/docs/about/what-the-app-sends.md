@@ -164,6 +164,7 @@ These are yours rather than the app's, and are listed because they put bytes on 
 | Image in a document, referenced by `http` or `https` | Drawing the document fetches the image from whoever hosts it, and that host sees the request. The app does not ask before making it, and an image small enough to be invisible is still a request. This includes a project somebody sent you, whose documents you did not write. |
 | Image in the project folder | Read from your disk. No network is involved. |
 | Downloading a dictation model | From version 1.6. Pressing *Download* or *Resume* under **Settings ▸ General ▸ Dictation**, or answering yes to dictation at first launch, fetches the model's files from `huggingface.co` at a fixed address, following the redirect to where Hugging Face stores them. Each request asks for one file, and a resumed one asks from where the last stopped; it carries nothing about you or your projects. Hugging Face sees the address the request came from. Nothing is fetched until you ask, and nothing is fetched again once the model is on your computer. |
+| Making a copy of an example project | From version 2.0. The first time you choose **Create** for an example under **New project ▸ Templates**, the app asks `ripplefx.app` which examples were published with the version you are running, then downloads the one you chose from GitHub through a redirect from `ripplefx.app`. Both requests name the example and your version of the app, and carry nothing about you or your projects. The file is checked against a digest published with the release and kept on your computer, so a later copy of the same example asks nothing. |
 
 ## What never leaves
 
@@ -175,7 +176,7 @@ These are yours rather than the app's, and are listed because they put bytes on 
 | Dictation | Heard on your machine, by the model you downloaded. The sound from the microphone and the words heard in it are not sent anywhere, and neither is written to the session log. |
 | What you do in the app | Which boards you open, how long you spend and what you click are not recorded or sent, with or without statistics switched on. The statistics say that the app was used on a day, and nothing about how. |
 | The session log | Not sent, unless it goes inside a crash report you sent. It is written on your machine, with private things replaced as they are written, and a run where nothing went wrong is deleted the next time you start the app. |
-| Network responses | The update check, the news, the contributor list and an installer download each leave a line in the session log saying where the request went, what came back and how long it took. The address is recorded without anything after the `?`, and no response content is written. |
+| Network responses | The update check, the news, the contributor list, an installer download and an example download each leave a line in the session log saying where the request went, what came back and how long it took. The address is recorded without anything after the `?`, and no response content is written. |
 
 ## What is planned
 
