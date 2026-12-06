@@ -88,7 +88,7 @@ which is what every other tool takes.
 | Argument | | What |
 | --- | --- | --- |
 | `query` | | Part of a name, case-insensitive. Omit to list everything. |
-| `kind` | | Only entries of this kind: `board`, `macro`, `component`, `script`, `narrationBundle`, `machine`, `media`, `audio` or `soundscape`. |
+| `kind` | | Only entries of this kind: `board`, `macro`, `component`, `script`, `narrationBundle`, `wikiPage`, `machine`, `media`, `audio` or `soundscape`. |
 
 ## Reading the story
 
@@ -547,16 +547,17 @@ and booleans, never as strings. The older spellings, `assetList` and
 
 ### `file_create`
 
-Makes a new board, macro, component, script, state machine, soundscape, note
-or folder, seeded the way the app seeds one — a board arrives with its Start
-node, a macro with its Macro In and Macro Out. An assistant should not have
+Makes a new board, macro, component, script, state machine, soundscape, note,
+world page or folder, seeded the way the app seeds one — a board arrives with
+its Start node, a macro with its Macro In and Macro Out, a world page with a
+file per project language. An assistant should not have
 to know this app's on-disk shapes, and a hand-written board is one more
 thing that can be subtly wrong. A **passage** is not here, because it goes
 beside the board that shows it: `passage_create` makes one.
 
 | Argument | | What |
 | --- | --- | --- |
-| `kind` | required | `board`, `macro`, `component`, `script`, `machine`, `soundscape`, `note` or `folder`. |
+| `kind` | required | `board`, `macro`, `component`, `script`, `machine`, `soundscape`, `note`, `wikiPage` or `folder`. |
 | `name` | required | Without the extension; the right one is added. |
 | `directory` | | Project-relative. Defaults to the top of the project. |
 
