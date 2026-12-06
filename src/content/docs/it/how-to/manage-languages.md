@@ -12,7 +12,7 @@ La lingua in cui è scritta una storia si sceglie quando si crea il progetto, co
 3. Spunta la lingua. Usa *Trova una lingua* per cercare nell'elenco.
 4. Salva.
 
-Un file di traduzione vuoto viene aggiunto a ogni bundle di passaggi. La lingua dell'app è un'impostazione a parte, nelle impostazioni dell'app.
+Un file di traduzione vuoto viene aggiunto a ogni bundle di passaggi e a ogni pagina del mondo. La lingua dell'app è un'impostazione a parte, nelle impostazioni dell'app.
 
 ## Disattivare una lingua di traduzione
 
@@ -22,7 +22,7 @@ Un file di traduzione vuoto viene aggiunto a ogni bundle di passaggi. La lingua 
 
 Togliere la spunta non elimina nulla. I file restano, l'editor continua a mostrarli contrassegnati come ritirati e ai lettori non viene più offerta quella lingua.
 
-Per rimuovere le parole, rispondi **Eliminale**. Così vengono eliminati dal disco il file della lingua in ogni bundle di passaggi e il testo di ogni scelta e di ogni scheda Localized string e le etichette, i segnaposto e le parole delle opzioni di ogni scheda Output o Input scritti in quella lingua sulle tue lavagne; l'unico modo per tornare indietro è il controllo di versione. **Mantienile** è il pulsante predefinito: se chiudi la finestra di dialogo senza scegliere, o la ignori, non elimina nulla.
+Per rimuovere le parole, rispondi **Eliminale**. Così vengono eliminati dal disco il file della lingua in ogni bundle di passaggi e in ogni pagina del mondo, e il testo di ogni scelta e di ogni scheda Localized string e le etichette, i segnaposto e le parole delle opzioni di ogni scheda Output o Input scritti in quella lingua sulle tue lavagne; l'unico modo per tornare indietro è il controllo di versione. **Mantienile** è il pulsante predefinito: se chiudi la finestra di dialogo senza scegliere, o la ignori, non elimina nulla.
 
 ## Cambiare la lingua in cui è scritta una storia
 
@@ -30,13 +30,13 @@ Per rimuovere le parole, rispondi **Eliminale**. Così vengono eliminati dal dis
 2. Cambia il menu a discesa *Lingua del testo*. Una nota sotto di esso dice che cosa farà la modifica.
 3. Salva.
 
-Nulla viene spostato. Ogni passaggio riceve un file vuoto per la nuova lingua, e tutto ciò che hai scritto resta nel file della vecchia lingua come traduzione. Finché non trasferisci le parole a mano, i tuoi passaggi vengono riprodotti vuoti e il pannello Messaggi segnala il progetto come non tradotto. Non esiste alcuna migrazione per questo cambiamento.
+Nulla viene spostato. Ogni passaggio e ogni pagina del mondo ricevono un file vuoto per la nuova lingua, e tutto ciò che hai scritto resta nel file della vecchia lingua come traduzione. Finché non trasferisci le parole a mano, i tuoi passaggi vengono riprodotti vuoti e il pannello Messaggi segnala il progetto come non tradotto. Non esiste alcuna migrazione per questo cambiamento.
 
 ## Trovare le traduzioni rimaste indietro
 
-1. Apri un bundle di passaggi. I chip delle lingue lungo il suo bordo superiore rappresentano ciascuno una lingua.
+1. Apri un bundle di passaggi o una pagina del mondo. I chip delle lingue lungo il suo bordo superiore rappresentano ciascuno una lingua.
 2. Cerca un **punto** su un chip: quella traduzione è più vecchia del suo originale. [Passaggi e traduzioni](/it/explanation/passages-and-translations/) spiega come lo si capisce.
-3. Per l'intero progetto, apri il pannello Messaggi (menu Visualizza, o il pulsante dei messaggi in fondo alla barra delle attività). Elenca ogni traduzione rimasta indietro, per esempio «3 traduzioni sono rimaste indietro».
+3. Per l'intero progetto, apri il pannello Messaggi (menu Visualizza, o il pulsante dei messaggi in fondo alla barra delle attività). Elenca ogni traduzione di un passaggio rimasta indietro, per esempio «3 traduzioni sono rimaste indietro». Quelle di una pagina del mondo sono segnate solo sui suoi chip, e Messaggi non le conta ancora.
 
 Modificare un passaggio e la sua traduzione insieme non lascia indietro la traduzione. Il controllo non può vedere il testo delle scelte, quello delle schede Localized string né le etichette e le opzioni delle schede Output e Input.
 

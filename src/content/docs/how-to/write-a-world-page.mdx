@@ -1,0 +1,115 @@
+---
+title: How to write a world page
+description: Make a world page, find your way round it with its table of contents, and add or change a chart or a timeline.
+---
+
+import { Steps } from '@astrojs/starlight/components';
+
+## Make a page
+
+<Steps>
+
+1. Click **+** at the top of the file tree, or right-click a folder or the empty space in the tree. The menu says which folder the page will go in.
+
+2. Pick **World page**, type its name and press Enter. The dialog shows the folder it creates, ending in `.loc.wiki.bdl`.
+
+</Steps>
+
+The page opens with a heading in the language your story is written in, and an empty file for every other language the project has. Pick a language from the chips along the top to write in it. A dot on a chip marks a translation that is older than its source, as on a passage; see [How to add, switch off or change a project's languages](/how-to/manage-languages/#find-translations-that-have-fallen-behind).
+
+A page in English is underlined for spelling, grammar and style as you write; see [How to check spelling and grammar](/how-to/check-spelling-and-grammar/). Pictures and links are added as in a passage; see [How to write a passage](/how-to/write-a-passage/#add-a-picture).
+
+## Go to a heading
+
+The **Contents** pane on the left of the editor lists the page's headings as you write them. Click one to bring it to the top of both the text and the preview.
+
+To hide the pane or show it again, click **Contents** at the start of the editor's toolbar. Every page opens with the pane as you last left it.
+
+## Add a chart
+
+<Steps>
+
+1. Put the cursor on the line the chart should follow, then click **Chart** on the editor's toolbar.
+
+2. Pick the kind: **Bar**, **Line**, **Pie** or **Radar**.
+
+3. Give it a **Title** and a **Unit** if you want them. A pie has no unit.
+
+4. Fill in **Values**: one row per **Label**, and one column per series, each headed by its **Series name**. Use **Add a label** and **Add a series** for more, and the cross at the end of a row or in a series name to remove one. An empty value counts as 0, and a decimal comma reads as a point.
+
+5. Check the **Preview**, then click **Insert**.
+
+</Steps>
+
+The chart goes in as a block of its own after the cursor's line, never inside another block. While the preview says why the chart cannot be drawn, **Insert** stays off; the message names what it refuses and where, such as `series[0].values[2]`. **Add a series** switches off for a pie, which has one series, and once a chart has eight. **Add a label** switches off once a pie has eight slices.
+
+## Add a timeline
+
+<Steps>
+
+1. Put the cursor where the timeline should follow, then click **Timeline** on the editor's toolbar.
+
+2. Pick the layout: **List**, **Alternating** or **Horizontal**.
+
+3. For each entry, write **When** and a **Title**, and a **Description** if you want one. **When** is text in your world's own calendar, such as *Year 1* or *the third winter*.
+
+4. Use **Add an entry** for more, and **Move up** and **Move down** to order them. Entries are drawn in the order you give them; nothing sorts them.
+
+5. Click **Insert**.
+
+</Steps>
+
+## Change a chart or a timeline
+
+<Steps>
+
+1. Put the cursor anywhere inside the block, from its opening ```` ``` ```` to its closing one.
+
+2. Click **Chart** for a chart or **Timeline** for a timeline. The dialog opens as **Edit chart** or **Edit timeline**, filled in.
+
+3. Make the change and click **Save**. Only that block is rewritten.
+
+</Steps>
+
+If the block cannot be read, a dialog says why. Choose **Start afresh** to build a new figure in its place, or **Cancel** and fix the block by hand. If a newer version of Ripple Effect wrote the block, the only choice is **Close**: update the app to edit it.
+
+## Write a figure by hand
+
+Type a fenced block whose language is `chart` or `timeline`, with the figure's JSON inside, and the preview draws it as you type:
+
+````markdown
+```chart
+{
+  "version": 1,
+  "type": "bar",
+  "title": "Harvests, Year 312",
+  "unit": "tonnes",
+  "labels": ["Elsenmar", "Varga", "Fenn"],
+  "series": [
+    { "name": "Wheat", "values": [120, 90, 40] },
+    { "name": "Barley", "values": [60, 75, 30] }
+  ]
+}
+```
+````
+
+Every key is in [Charts and timelines](/reference/charts-and-timelines/). A block that cannot be drawn shows why in the preview, and in Messages under *Figures* once the page is saved.
+
+## Move a figure out of a note or a passage
+
+A `chart` or `timeline` block in a note or a passage is shown as code, and Messages lists it under *Figures*: "A figure on line N of *file* is shown as code".
+
+<Steps>
+
+1. Cut the block, from its opening ```` ``` ```` to its closing one.
+
+2. Paste it into a world page. The preview draws it, and the message goes once the note or passage is saved.
+
+</Steps>
+
+## Related
+
+- [World pages, charts and timelines](/explanation/world-pages-and-figures/): why a page is a folder of languages, and why a figure is a preset.
+- [Charts and timelines](/reference/charts-and-timelines/): the keys, the limits and what is refused.
+- [Project files and the .ripple folder](/reference/project-files/#world-pages): a page on disk.
+- [How to find and replace across a project](/how-to/find-and-replace-in-project/): search your pages under **World pages**.

@@ -12,7 +12,7 @@ The language a story is written in is chosen when the project is made, as [How t
 3. Tick the language. Use *Find a language* to search the list.
 4. Save.
 
-An empty translation is put into every passage bundle. The app's own language is a separate setting, in the app's settings.
+An empty translation is put into every passage bundle and every world page. The app's own language is a separate setting, in the app's settings.
 
 ## Switch a translation language off
 
@@ -22,7 +22,7 @@ An empty translation is put into every passage bundle. The app's own language is
 
 Unticking deletes nothing. The files stay, the editor keeps showing them marked retired, and readers stop being offered that language.
 
-To remove the words, answer **Delete them**. That deletes the language's file from every passage bundle, and the wording of any choice or Localized string card and the labels, placeholders and option words of any Output or Input node written in it on your boards, from disk; version control is the only way back. **Keep them** is the default button: clicking through the dialog or dismissing it deletes nothing.
+To remove the words, answer **Delete them**. That deletes the language's file from every passage bundle and every world page, and the wording of any choice or Localized string card and the labels, placeholders and option words of any Output or Input node written in it on your boards, from disk; version control is the only way back. **Keep them** is the default button: clicking through the dialog or dismissing it deletes nothing.
 
 ## Change the language a story is written in
 
@@ -30,13 +30,13 @@ To remove the words, answer **Delete them**. That deletes the language's file fr
 2. Change the *Written in* dropdown. A note under it says what the change will do.
 3. Save.
 
-Nothing is moved. Every passage gets an empty file for the new language, and everything you have written stays in the old language's file as a translation. Until you carry the words across by hand, your passages play empty and the Messages panel calls the project untranslated. There is no migration for this.
+Nothing is moved. Every passage and world page gets an empty file for the new language, and everything you have written stays in the old language's file as a translation. Until you carry the words across by hand, your passages play empty and the Messages panel calls the project untranslated. There is no migration for this.
 
 ## Find translations that have fallen behind
 
-1. Open a passage bundle. The locale chips along its top each stand for one language.
+1. Open a passage bundle or a world page. The locale chips along its top each stand for one language.
 2. Look for a **dot** on a chip: that translation is older than its source. [Passages and translations](/explanation/passages-and-translations/) explains how that is told.
-3. For the whole project, open the Messages panel (View menu, or the messages button at the bottom of the activity bar). It lists every translation that has fallen behind, for example "3 translations have fallen behind".
+3. For the whole project, open the Messages panel (View menu, or the messages button at the bottom of the activity bar). It lists every passage translation that has fallen behind, for example "3 translations have fallen behind". A world page's are marked on its chips only, not yet counted in Messages.
 
 Editing a passage and its translation together does not leave the translation behind. The check cannot see the wording of a choice, of a Localized string card, or of an Output or Input node's labels and options.
 

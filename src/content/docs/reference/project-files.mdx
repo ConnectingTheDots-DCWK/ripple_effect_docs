@@ -20,10 +20,11 @@ Three kinds are JSON namespaced inside `.json`, so ordinary tools still read the
 | `*.soundscape.json` | A soundscape: a timeline of clips a passage plays |
 | `*.fsm.mmd` | A state machine, as a mermaid `stateDiagram-v2` |
 | `*.loc.narr.bdl/` | One passage in several languages: a folder of ordinary `.md` files |
+| `*.loc.wiki.bdl/` | One world page in several languages, laid out like a passage |
 | `*.py` | A script that a Script node runs |
 | `.ripple/` | The app's own bookkeeping |
 
-Every file the app owns carries an integer `version`, except three. A script is a `.py` file and a state machine is a mermaid diagram whose own header is its version, because neither is in a format of ours. A Markdown passage carries none either; the `touch.json` in its folder does.
+Every file the app owns carries an integer `version`, except three. A script is a `.py` file and a state machine is a mermaid diagram whose own header is its version, because neither is in a format of ours. A Markdown passage or world page carries none either; the `touch.json` in its folder does. A chart or a timeline inside a world page carries its own; see [Charts and timelines](/reference/charts-and-timelines/).
 
 A path inside a file is measured from the project root, with forward slashes, and never contains `..`, except a link in a passage's prose (see [Passages](#passages)). A path outside the project is written absolute. The per-folder state in `.ripple/` is written with sorted, relative paths.
 
@@ -92,6 +93,7 @@ Nothing the app keeps about a project is written into your story. It lives in `.
 | `component` | `*.component.json` | Suffix |
 | `script` | `*.py` | Extension |
 | `narrationBundle` | `*.loc.narr.bdl/`, a directory | Suffix |
+| `wikiPage` | `*.loc.wiki.bdl/`, a directory | Suffix |
 | `machine` | `*.fsm.mmd` | Suffix |
 | `soundscape` | `*.soundscape.json` | Suffix |
 | `audio` | An audio extension; see [Viewer kinds](#viewer-kinds) | Extension |
@@ -114,6 +116,7 @@ The viewers recognise a file from its name alone, lowercased. Compound suffixes 
 | `component` | `.component.json` |
 | `soundscape` | `.soundscape.json` |
 | `narrationBundle` | `.loc.narr.bdl` |
+| `wikiPage` | `.loc.wiki.bdl` |
 | `machine` | `.fsm.mmd` |
 | `script` | `.py` |
 | `pdf` | `.pdf` |
@@ -178,7 +181,7 @@ An `asset` or `componentRef` slot stores the path. Its chip is marked when the f
 
 ## Passages
 
-A passage on disk is a localised passage: a folder, the only kind of file of ours that is a directory, which the app shows as one document.
+A passage on disk is a localised passage: a folder, which the app shows as one document. A passage and a [world page](#world-pages) are the only kinds of file of ours that are directories.
 
 <FileTree>
 - chapters/
@@ -204,6 +207,28 @@ A passage on disk is a localised passage: a folder, the only kind of file of our
 
 See [Passages, choices, languages and reading time](/reference/passages/) for what a passage holds.
 
+## World pages
+
+A world page is laid out exactly like a passage, and every rule in the table above holds for it, with `.loc.wiki.bdl` in place of `.loc.narr.bdl`.
+
+<FileTree>
+- world/
+  - places/
+    - elsenmar.loc.wiki.bdl/
+      - en-US.md the page, in the language the story is written in
+      - it-IT.md its translation
+      - touch.json when each was last touched
+</FileTree>
+
+| Rule | Value |
+| --- | --- |
+| Name | The folder's basename with `.loc.wiki.bdl` removed |
+| Made new | In the folder you pick, with a heading in the language the story is written in and an empty file for every other language |
+| Compiled | Never. A campaign carries no world pages, and none of the pictures only a page shows |
+| Exported | A project export carries it, with the pictures it links |
+
+See [Charts and timelines](/reference/charts-and-timelines/) for the figures a page draws.
+
 ## Version gate
 
 A file from a newer build is refused where it is authored and read as empty where it is a cache. A document the author cannot get back, such as the index, the project settings, a component or a board, stops the app rather than being half-read and written back over. A cache that a walk of the folder rebuilds simply rebuilds. `touch.json` and `lints.json` are caches.
@@ -213,5 +238,6 @@ A file from a newer build is refused where it is authored and read as empty wher
 - [A project is a folder](/explanation/projects-are-folders/)
 - [Components and entities](/explanation/components-and-entities/)
 - [Passages and translations](/explanation/passages-and-translations/)
+- [World pages, charts and timelines](/explanation/world-pages-and-figures/)
 - [How to create or import a project](/how-to/create-or-import-a-project/)
 - [How to keep a history and back up a project](/how-to/keep-a-history-and-back-up/)
