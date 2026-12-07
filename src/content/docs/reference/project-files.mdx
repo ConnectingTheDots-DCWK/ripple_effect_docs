@@ -41,6 +41,7 @@ Nothing the app keeps about a project is written into your story. It lives in `.
     - cvars.json the console variables the project declares
     - callbacks.json the host callbacks the project declares
     - dictionary.json the words added to the spelling dictionary
+    - labels.json the labels world pages carry
     - lints.json the diagnostics the author has answered
     - saves/ paused and bookmarked playthroughs
     - export/ export profiles
@@ -70,6 +71,7 @@ Nothing the app keeps about a project is written into your story. It lives in `.
 | `cvars.json` | The console variables the project declares. See [Console variable declarations](/reference/console-variable-declarations/) | Travels |
 | `callbacks.json` | The named host callbacks: a name, an event and what the event is aimed at. See [Host callbacks](/reference/host-callbacks/) | Travels |
 | `dictionary.json` | The words added to the spelling dictionary, in sorted order. A newer version is refused and never written over. See [How to check spelling and grammar](/how-to/check-spelling-and-grammar/) | Travels |
+| `labels.json` | The labels world pages carry. See [Labels](#labels). A newer version is refused and never written over | Travels |
 | `lints.json` | What the author has answered about the boards, for one card and one rule, keyed by lint name. Written even when empty. Not catalogued. A version this build does not know, or a file that is not this shape, reads as nothing answered, so the warning returns | Travels |
 | `saves/` | Paused and bookmarked playthroughs, one file a slot | Ignored by the built-in version control: a playthrough is a fact about your reading, not about the story |
 | `export/` | Export profiles, as `<name>.profile.json`. See [Export options and bundle contents](/reference/export-options/) | Travels |
@@ -218,6 +220,7 @@ A world page is laid out exactly like a passage, and every rule in the table abo
       - en-US.md the page, in the language the story is written in
       - it-IT.md its translation
       - touch.json when each was last touched
+      - page.json what is true of the page in every language
 </FileTree>
 
 | Rule | Value |
@@ -229,9 +232,78 @@ A world page is laid out exactly like a passage, and every rule in the table abo
 
 See [Charts and timelines](/reference/charts-and-timelines/) for the figures a page draws.
 
+### A page's details
+
+`page.json` holds what is true of the page in every language. It is written the first time a detail is set and removed when every detail is cleared, so a page with none has no file. Every key is optional.
+
+```json
+{
+  "version": 1,
+  "labels": ["3f9a0c2e7b1d4a6f8e5c9b2a1d0f7e34"],
+  "aliases": ["The Grey City", "la Città Grigia"],
+  "importance": 3,
+  "storyTime": 1204,
+  "valid": { "from": 1102 },
+  "periods": {
+    "the-reign": { "from": 1180, "to": 1204 }
+  }
+}
+```
+
+| Key | Holds | Read |
+| --- | --- | --- |
+| `version` | `1` | Required. A newer version is refused, and the page's details are shown read-only and never written over |
+| `labels` | Label ids from [`labels.json`](#labels) | Sorted, each once. An id the project has no label for is kept |
+| `aliases` | The subject's other names, in any language | In your order. Trimmed; a blank or a repeat is dropped |
+| `importance` | How much the page matters next to the others | Any number. Absent is `0` |
+| `storyTime` | When in the story the page is set | A whole number in your world's own units |
+| `valid` | When what the page says is true: `from`, `to` | Whole numbers in the same units. `to` is not included. Either may be absent, for open. `from` must be below `to`. An unknown key is refused |
+| `periods` | A section's own interval, keyed by its [anchor](#heading-anchors) | Each value as `valid`. A key that is not an anchor id is refused. A section's period covers its subsections, unless one has its own |
+
+A file that cannot be read, such as one with `from` not below `to` or a fraction for a time, is refused the same way as a newer one, and Messages says why under *World pages*.
+
+### Heading anchors
+
+A heading may end with an anchor, `{#id}`, after a space: `## The reign of Torygg {#the-reign}`. It names the section the same way in every language, which is what `periods` keys on.
+
+| Rule | Value |
+| --- | --- |
+| Id | Lowercase letters and digits, in runs joined by single hyphens: `the-reign`, `war-2` |
+| Where | At the end of an ATX (`#`) heading, with nothing after it but spaces. Never in an underlined heading, and never inside a fenced block |
+| Shown | Never: the preview and **Contents** show the heading's words alone |
+| A repeat | The first heading in the language with the id keeps it. Messages warns about the others |
+| Missing | A `periods` anchor that a language with words has no heading for is warned about against that language. An anchor nothing names is harmless |
+
+### Labels
+
+`.ripple/labels.json` holds the project's labels, edited under **Project settings ▸ Labels**.
+
+```json
+{
+  "version": 1,
+  "labels": [
+    {
+      "id": "3f9a0c2e7b1d4a6f8e5c9b2a1d0f7e34",
+      "name": "kind/place",
+      "color": "1d76db",
+      "description": "Somewhere the story can go"
+    }
+  ]
+}
+```
+
+| Key | Holds | Read |
+| --- | --- | --- |
+| `id` | 32 lowercase hexadecimal characters | Never changes, so a rename touches no page. A label with a missing, malformed or repeated id is left out |
+| `name` | What you call it. A `/` groups labels for people | A label with a blank name, or a name another label has ignoring case, is left out |
+| `color` | Six hexadecimal digits, no `#` | Anything else reads as grey, `808080` |
+| `description` | What the label means | Optional |
+
+A label left out is listed in Messages under *World pages* with the reason; the rest of the file is read. Labels are written sorted by name and are not translated.
+
 ## Version gate
 
-A file from a newer build is refused where it is authored and read as empty where it is a cache. A document the author cannot get back, such as the index, the project settings, a component or a board, stops the app rather than being half-read and written back over. A cache that a walk of the folder rebuilds simply rebuilds. `touch.json` and `lints.json` are caches.
+A file from a newer build is refused where it is authored and read as empty where it is a cache. A document the author cannot get back, such as the index, the project settings, a component or a board, stops the app rather than being half-read and written back over. A cache that a walk of the folder rebuilds simply rebuilds. `touch.json` and `lints.json` are caches; a world page's `page.json` and `labels.json` are documents.
 
 ## Related
 

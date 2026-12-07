@@ -1,6 +1,6 @@
 ---
 title: How to write a world page
-description: Make a world page, find your way round it with its table of contents, and add or change a chart or a timeline.
+description: Make a world page, find your way round it, describe and label it, say when its sections are true, and add or change a chart or a timeline.
 ---
 
 import { Steps } from '@astrojs/starlight/components';
@@ -24,6 +24,60 @@ A page in English is underlined for spelling, grammar and style as you write; se
 The **Contents** pane on the left of the editor lists the page's headings as you write them. Click one to bring it to the top of both the text and the preview.
 
 To hide the pane or show it again, click **Contents** at the start of the editor's toolbar. Every page opens with the pane as you last left it.
+
+## Describe a page
+
+What is true of a page in every language, its labels, other names, importance and time, is kept once, beside its languages, in the page's **Details**.
+
+<Steps>
+
+1. Click **Show page details** at the end of the editor's toolbar. The pane opens on the right, and every page opens with it as you last left it.
+
+2. Fill in what you need. Every field is saved with the page as you type.
+   - **Other names**: type a name and press Enter. Names in any language belong here, such as *the Grey City* or *la Città Grigia*.
+   - **Importance**: any number. Higher matters more next to the other pages.
+   - **Story time**: when in the story the page is set, as a whole number in your world's own units, such as a year or a chapter.
+   - **True from – until**: when what the page says is true. **Until** is not included, and an empty end means always on that side.
+
+</Steps>
+
+A field that cannot be read says why under it, such as *'From' must come before 'Until'*, and nothing is saved until it can. A page with no details keeps no file for them.
+
+## Label your pages
+
+Labels are yours: a name and a colour, made once for the whole project and put on any page.
+
+<Steps>
+
+1. Open **Project settings** and pick **Labels**, or click **Manage labels…** in a page's details.
+
+2. Click **New label**, give it a **Name**, a **Colour** and, if you want, a **Description**, and click **Save**. A slash in the name groups labels for you, as in *kind/place*.
+
+3. Click **Save** in **Project settings**.
+
+4. In a page's details, click **Add a label** and pick it. The cross on a label takes it off the page.
+
+</Steps>
+
+Renaming or recolouring a label changes it on every page that carries it. Deleting one leaves it on its pages as **Unknown label**, so restoring it brings it back; Messages lists the pages under *World pages* until you take it off.
+
+## Say when a section is true
+
+A page can be true for a long time while one of its sections is true for less: a reign, a war, an alliance. Give that section a **period**.
+
+<Steps>
+
+1. In **Contents**, click **⋯** at the end of the section's heading, or right-click the heading.
+
+2. Click **Add period**.
+
+3. Fill in **From** and **Until**, in the same units as **Story time**, and click **Save**. Leave either one empty for open.
+
+</Steps>
+
+The heading gets a name, such as `{#the-reign}`, drawn as a chip at the end of its line. The name is the same in every language, so copy it to the end of the same heading in each translation; Messages says under *World pages* which language is missing it. The preview and **Contents** never show it.
+
+To change or remove a period, use **Edit period** or **Remove period** from the same menu, or from the period's row in the page's details. Removing a period leaves the name on the heading, where it does no harm.
 
 ## Add a chart
 
@@ -113,3 +167,4 @@ A `chart` or `timeline` block in a note or a passage is shown as code, and Messa
 - [Charts and timelines](/reference/charts-and-timelines/): the keys, the limits and what is refused.
 - [Project files and the .ripple folder](/reference/project-files/#world-pages): a page on disk.
 - [How to find and replace across a project](/how-to/find-and-replace-in-project/): search your pages under **World pages**.
+- [Project files and the .ripple folder](/reference/project-files/#a-pages-details): every key of `page.json` and `labels.json`.
