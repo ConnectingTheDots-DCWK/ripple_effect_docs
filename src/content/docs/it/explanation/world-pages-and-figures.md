@@ -1,6 +1,6 @@
 ---
 title: Pagine del mondo, grafici e cronologie
-description: Perché una pagina del mondo è una cartella di lingue come un passaggio, perché grafici e cronologie si disegnano solo lì, perché una figura è un preset e perché una campagna non porta ancora con sé le pagine.
+description: Perché una pagina del mondo è una cartella di lingue come un passaggio, perché i suoi dettagli sono un file a sé e le sue sezioni si nominano con ancore, perché grafici e cronologie si disegnano solo lì, perché una figura è un preset e perché una campagna non porta ancora con sé le pagine.
 ---
 
 Una storia accade da qualche parte. I luoghi, i popoli e le storie che le stanno dietro sono gli appunti dell'autore sul mondo, e una **pagina del mondo** è il tipo di file che li contiene. È Markdown, come un passaggio o una nota, ed è l'unico posto di un progetto in cui si disegna un grafico o una cronologia.
@@ -21,6 +21,20 @@ world/places/elsenmar.loc.wiki.bdl/
 Il progetto più semplice, un unico file `.wiki.md`, ha perso proprio su questo punto: una pagina in più lingue sarebbe stata o più file che l'app doveva accoppiare per nome, o un solo file con tutte le lingue dentro, ed entrambe le strade sarebbero state un secondo progetto per un problema già risolto.
 
 Ciò che distingue una pagina da un passaggio è l'editor. Una pagina non ha la barra del tempo di lettura, che dà il ritmo a una scena letta ad alta voce, mentre una pagina è un posto in cui cercare le cose. Ha invece un indice accanto all'editor, perché cercare le cose è lo scopo di una pagina. E niente su una lavagna punta a una pagina: una scheda Narration non ne propone mai una.
+
+## I dettagli di una pagina sono un file a sé
+
+Parte di ciò che un autore sa di una pagina non è prosa: che tipo di cosa è, gli altri nomi con cui è nota, quanto conta, quando si colloca e quando ciò che dice è vero. Tutto questo si tiene in un `page.json` nella cartella della pagina, accanto alle sue lingue, e non come front matter in cima al Markdown.
+
+Il front matter lo metterebbe in ogni file di lingua. Una pagina in quattro lingue conterrebbe allora quattro copie degli stessi fatti, un traduttore riceverebbe chiavi da tradurre che non vanno tradotte, e due copie che divergono avrebbero bisogno di una regola su quale vince. Una pagina è un documento in più lingue, e ciò che è vero in ogni lingua va scritto una volta, accanto a loro. I file di prosa restano Markdown semplice che qualsiasi editor apre.
+
+**Le etichette sono dell'autore, non tipi forniti dall'app.** Un mondo ha le categorie di cui la sua storia ha bisogno, luoghi e fazioni in uno, navi e stelle in un altro, e un elenco fisso non andrebbe bene a nessuno. Così un'etichetta è un nome e un colore creati una volta per tutto il progetto, come l'etichetta di una issue su un servizio di hosting del codice, e una pagina la nomina con un id che non cambia mai, così rinominare un'etichetta non tocca nessuna pagina. Le etichette per ora non si traducono: un nome è il vocabolario di lavoro dell'autore, non qualcosa che vede un lettore.
+
+## Una sezione si nomina con la sua ancora
+
+Una pagina può essere vera a lungo mentre una sua sezione lo è per meno tempo, come un regno dentro la storia di una città. Quella sezione ha bisogno di un nome che i dettagli della pagina possano usare, e il suo titolo non va bene: il titolo si traduce, quindi *Il regno di Torygg* e *The reign of Torygg* sono la stessa sezione con due titoli diversi, e un titolo cambia ogni volta che l'autore lo riformula.
+
+Così una sezione che ha bisogno di un nome riceve un'**ancora**, `{#the-reign}`, alla fine del titolo, e l'ancora è la stessa in ogni lingua. È testo dell'autore, scritto nel file dove un traduttore può vederlo e copiarlo, invece di una corrispondenza tenuta dall'app da qualche altra parte che potrebbe smettere di combaciare senza dire nulla. L'editor la disegna come un chip e non la mostra mai nell'anteprima, perché è un nome e non parole. Una lingua a cui manca un'ancora usata da un periodo viene segnalata in Messaggi per quella lingua, che è proprio il file che un traduttore deve correggere.
 
 ## Le figure si disegnano in una pagina e da nessun'altra parte
 

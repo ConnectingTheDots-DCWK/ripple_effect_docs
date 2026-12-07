@@ -1,6 +1,6 @@
 ---
 title: World pages, charts and timelines
-description: Why a world page is a folder of languages like a passage, why charts and timelines draw only there, why a figure is a preset, and why a campaign carries no pages yet.
+description: Why a world page is a folder of languages like a passage, why its details are a file of their own and its sections are named by anchors, why charts and timelines draw only there, why a figure is a preset, and why a campaign carries no pages yet.
 ---
 
 A story happens somewhere. The places, the peoples and the histories behind it are the author's notes about the world, and a **world page** is the kind of file that holds them. It is Markdown, like a passage or a note, and it is the one place in a project where a chart or a timeline is drawn.
@@ -21,6 +21,20 @@ That is exactly the layout of a passage, and on purpose. A world page is read by
 The simpler design, one `.wiki.md` file, lost on exactly that point: a page in several languages would then be several files the app had to pair by name, or one file with every language in it, and both would be a second design for a solved problem.
 
 What differs from a passage is the editor. A page has no reading-time bar, because that paces a scene read aloud and a page is somewhere to look things up. It has a table of contents instead, beside the editor, because looking things up is what a page is for. And nothing on a board points at a page: a Narration card never offers one.
+
+## A page's details are a file of their own
+
+Some of what an author knows about a page is not prose: what kind of thing it is, the other names it goes by, how much it matters, when it is set and when what it says is true. Those are kept in a `page.json` in the page's folder, beside its languages, rather than as front matter at the top of the Markdown.
+
+Front matter would put them in every language file. A page in four languages would then hold four copies of the same facts, a translator would be handed keys to translate that must not be, and two copies that drifted apart would need a rule for which one wins. A page is one document in several languages, and what is true of it in every language belongs once, beside them. The prose files stay plain Markdown that any editor opens.
+
+**Labels are the author's, not kinds the app ships.** A world has the categories its story needs, places and factions in one, ships and stars in another, and a fixed list would fit nobody's. So a label is a name and a colour made once for the whole project, like an issue label on a code host, and a page names it by an id that never changes, so renaming a label touches no page. Labels are not translated yet; a name is the author's working vocabulary rather than something a reader sees.
+
+## A section is named by its anchor
+
+A page can be true for a long time while a section of it is true for less, such as a reign inside a city's history. That section needs a name the page's details can use, and its heading is no good for that: the heading is translated, so *The reign of Torygg* and *Il regno di Torygg* are the same section with two different titles, and a title changes whenever the author rewords it.
+
+So a section that needs a name gets an **anchor**, `{#the-reign}`, at the end of its heading, and the anchor is the same in every language. It is the author's text, written in the file where a translator can see it and copy it across, rather than a mapping the app keeps somewhere else that could silently stop matching. The editor draws it as a chip and never shows it in the preview, because it is a name and not words. A language that lacks an anchor a period uses is said in Messages against that language, which is exactly the file a translator has to fix.
 
 ## Figures draw in a page and nowhere else
 

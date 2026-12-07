@@ -1,6 +1,6 @@
 ---
 title: Come scrivere una pagina del mondo
-description: Crea una pagina del mondo, orientati al suo interno con l'indice, e aggiungi o modifica un grafico o una cronologia.
+description: Crea una pagina del mondo, orientati al suo interno, descrivila ed etichettala, di' quando sono vere le sue sezioni, e aggiungi o modifica un grafico o una cronologia.
 ---
 
 import { Steps } from '@astrojs/starlight/components';
@@ -24,6 +24,60 @@ Una pagina in inglese viene sottolineata per ortografia, grammatica e stile ment
 Il riquadro **Indice** a sinistra dell'editor elenca i titoli della pagina man mano che li scrivi. Fai clic su uno per portarlo in cima sia al testo sia all'anteprima.
 
 Per nascondere il riquadro o mostrarlo di nuovo, fai clic su **Indice** all'inizio della barra degli strumenti dell'editor. Ogni pagina si apre con il riquadro come l'hai lasciato l'ultima volta.
+
+## Descrivi una pagina
+
+Ciò che è vero di una pagina in ogni lingua, cioè etichette, altri nomi, importanza e tempo, si tiene una volta sola, accanto alle sue lingue, nei **Dettagli della pagina**.
+
+<Steps>
+
+1. Fai clic su **Mostra i dettagli della pagina** alla fine della barra degli strumenti dell'editor. Il riquadro si apre a destra, e ogni pagina si apre con il riquadro come l'hai lasciato l'ultima volta.
+
+2. Compila ciò che ti serve. Ogni campo viene salvato con la pagina mentre scrivi.
+   - **Altri nomi**: scrivi un nome e premi Invio. Qui vanno nomi in qualsiasi lingua, come *la Città Grigia* o *the Grey City*.
+   - **Importanza**: un numero qualsiasi. Più alto conta di più rispetto alle altre pagine.
+   - **Tempo della storia**: quando si colloca la pagina nella storia, come numero intero nelle unità del tuo mondo, per esempio un anno o un capitolo.
+   - **Vero da – fino a**: quando è vero ciò che dice la pagina. **Fino a** è escluso, e un estremo vuoto significa «sempre» da quel lato.
+
+</Steps>
+
+Un campo che non si può leggere dice perché sotto di sé, per esempio *«Da» deve venire prima di «Fino a»*, e non viene salvato nulla finché non si può. Una pagina senza dettagli non ha un file per loro.
+
+## Metti etichette alle pagine
+
+Le etichette sono tue: un nome e un colore, creati una volta per tutto il progetto e messi su qualsiasi pagina.
+
+<Steps>
+
+1. Apri **Impostazioni progetto** e scegli **Etichette**, oppure fai clic su **Gestisci etichette…** nei dettagli di una pagina.
+
+2. Fai clic su **Nuova etichetta**, dalle un **Nome**, un **Colore** e, se vuoi, una **Descrizione**, e fai clic su **Salva**. Una barra nel nome raggruppa le etichette, come in *tipo/luogo*.
+
+3. Fai clic su **Salva** in **Impostazioni progetto**.
+
+4. Nei dettagli di una pagina, fai clic su **Aggiungi un'etichetta** e sceglila. La croce su un'etichetta la toglie dalla pagina.
+
+</Steps>
+
+Rinominare o ricolorare un'etichetta la cambia su ogni pagina che la porta. Eliminarne una la lascia sulle sue pagine come **Etichetta sconosciuta**, così ripristinandola torna; Messaggi elenca le pagine sotto *Pagine del mondo* finché non la togli.
+
+## Di' quando è vera una sezione
+
+Una pagina può essere vera a lungo mentre una sua sezione lo è per meno tempo: un regno, una guerra, un'alleanza. Dai a quella sezione un **periodo**.
+
+<Steps>
+
+1. Nell'**Indice**, fai clic su **⋯** alla fine del titolo della sezione, oppure fai clic con il tasto destro sul titolo.
+
+2. Fai clic su **Aggiungi periodo**.
+
+3. Compila **Da** e **Fino a**, nelle stesse unità del **Tempo della storia**, e fai clic su **Salva**. Lascia vuoto uno dei due per lasciarlo aperto.
+
+</Steps>
+
+Il titolo riceve un nome, come `{#the-reign}`, disegnato come un chip alla fine della riga. Il nome è lo stesso in ogni lingua, quindi copialo alla fine dello stesso titolo in ogni traduzione; Messaggi dice sotto *Pagine del mondo* quale lingua non lo ha. L'anteprima e l'**Indice** non lo mostrano mai.
+
+Per cambiare o togliere un periodo, usa **Modifica periodo** o **Rimuovi periodo** dallo stesso menu, oppure dalla riga del periodo nei dettagli della pagina. Togliere un periodo lascia il nome sul titolo, dove non fa danni.
 
 ## Aggiungi un grafico
 
@@ -113,3 +167,4 @@ Un blocco `chart` o `timeline` in una nota o in un passaggio è mostrato come co
 - [Grafici e cronologie](/it/reference/charts-and-timelines/): le chiavi, i limiti e cosa viene rifiutato.
 - [File del progetto e cartella .ripple](/it/reference/project-files/): una pagina su disco.
 - [Come cercare e sostituire in un progetto](/it/how-to/find-and-replace-in-project/): cerca nelle tue pagine sotto **Pagine del mondo**.
+- [File del progetto e cartella .ripple](/it/reference/project-files/#i-dettagli-di-una-pagina): ogni chiave di `page.json` e `labels.json`.
