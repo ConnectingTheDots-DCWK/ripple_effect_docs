@@ -353,6 +353,12 @@ export default defineConfig({
 							],
 						},
 						{
+							label: 'World pages',
+							translations: { it: 'Pagine del mondo' },
+							collapsed: false,
+							items: [{ slug: 'how-to/write-a-world-page' }],
+						},
+						{
 							label: 'Data and state',
 							translations: { it: 'Dati e stato' },
 							collapsed: false,
@@ -463,6 +469,7 @@ export default defineConfig({
 								{ slug: 'reference/host-callbacks' },
 								{ slug: 'reference/export-options' },
 								{ slug: 'reference/passages' },
+								{ slug: 'reference/charts-and-timelines' },
 							],
 						},
 						{
@@ -513,6 +520,7 @@ export default defineConfig({
 							collapsed: false,
 							items: [
 								{ slug: 'explanation/passages-and-translations' },
+								{ slug: 'explanation/world-pages-and-figures' },
 								{ slug: 'explanation/components-and-entities' },
 								{ slug: 'explanation/console-variables' },
 								{ slug: 'explanation/state-machines' },

@@ -20,10 +20,11 @@ Three kinds are JSON namespaced inside `.json`, so ordinary tools still read the
 | `*.soundscape.json` | A soundscape: a timeline of clips a passage plays |
 | `*.fsm.mmd` | A state machine, as a mermaid `stateDiagram-v2` |
 | `*.loc.narr.bdl/` | One passage in several languages: a folder of ordinary `.md` files |
+| `*.loc.wiki.bdl/` | One world page in several languages, laid out like a passage |
 | `*.py` | A script that a Script node runs |
 | `.ripple/` | The app's own bookkeeping |
 
-Every file the app owns carries an integer `version`, except three. A script is a `.py` file and a state machine is a mermaid diagram whose own header is its version, because neither is in a format of ours. A Markdown passage carries none either; the `touch.json` in its folder does.
+Every file the app owns carries an integer `version`, except three. A script is a `.py` file and a state machine is a mermaid diagram whose own header is its version, because neither is in a format of ours. A Markdown passage or world page carries none either; the `touch.json` in its folder does. A chart or a timeline inside a world page carries its own; see [Charts and timelines](/reference/charts-and-timelines/).
 
 A path inside a file is measured from the project root, with forward slashes, and never contains `..`, except a link in a passage's prose (see [Passages](#passages)). A path outside the project is written absolute. The per-folder state in `.ripple/` is written with sorted, relative paths.
 
@@ -40,6 +41,7 @@ Nothing the app keeps about a project is written into your story. It lives in `.
     - cvars.json the console variables the project declares
     - callbacks.json the host callbacks the project declares
     - dictionary.json the words added to the spelling dictionary
+    - labels.json the labels world pages carry
     - lints.json the diagnostics the author has answered
     - saves/ paused and bookmarked playthroughs
     - export/ export profiles
@@ -69,6 +71,7 @@ Nothing the app keeps about a project is written into your story. It lives in `.
 | `cvars.json` | The console variables the project declares. See [Console variable declarations](/reference/console-variable-declarations/) | Travels |
 | `callbacks.json` | The named host callbacks: a name, an event and what the event is aimed at. See [Host callbacks](/reference/host-callbacks/) | Travels |
 | `dictionary.json` | The words added to the spelling dictionary, in sorted order. A newer version is refused and never written over. See [How to check spelling and grammar](/how-to/check-spelling-and-grammar/) | Travels |
+| `labels.json` | The labels world pages carry. See [Labels](#labels). A newer version is refused and never written over | Travels |
 | `lints.json` | What the author has answered about the boards, for one card and one rule, keyed by lint name. Written even when empty. Not catalogued. A version this build does not know, or a file that is not this shape, reads as nothing answered, so the warning returns | Travels |
 | `saves/` | Paused and bookmarked playthroughs, one file a slot | Ignored by the built-in version control: a playthrough is a fact about your reading, not about the story |
 | `export/` | Export profiles, as `<name>.profile.json`. See [Export options and bundle contents](/reference/export-options/) | Travels |
@@ -92,6 +95,7 @@ Nothing the app keeps about a project is written into your story. It lives in `.
 | `component` | `*.component.json` | Suffix |
 | `script` | `*.py` | Extension |
 | `narrationBundle` | `*.loc.narr.bdl/`, a directory | Suffix |
+| `wikiPage` | `*.loc.wiki.bdl/`, a directory | Suffix |
 | `machine` | `*.fsm.mmd` | Suffix |
 | `soundscape` | `*.soundscape.json` | Suffix |
 | `audio` | An audio extension; see [Viewer kinds](#viewer-kinds) | Extension |
@@ -114,6 +118,7 @@ The viewers recognise a file from its name alone, lowercased. Compound suffixes 
 | `component` | `.component.json` |
 | `soundscape` | `.soundscape.json` |
 | `narrationBundle` | `.loc.narr.bdl` |
+| `wikiPage` | `.loc.wiki.bdl` |
 | `machine` | `.fsm.mmd` |
 | `script` | `.py` |
 | `pdf` | `.pdf` |
@@ -178,7 +183,7 @@ An `asset` or `componentRef` slot stores the path. Its chip is marked when the f
 
 ## Passages
 
-A passage on disk is a localised passage: a folder, the only kind of file of ours that is a directory, which the app shows as one document.
+A passage on disk is a localised passage: a folder, which the app shows as one document. A passage and a [world page](#world-pages) are the only kinds of file of ours that are directories.
 
 <FileTree>
 - chapters/
@@ -204,14 +209,107 @@ A passage on disk is a localised passage: a folder, the only kind of file of our
 
 See [Passages, choices, languages and reading time](/reference/passages/) for what a passage holds.
 
+## World pages
+
+A world page is laid out exactly like a passage, and every rule in the table above holds for it, with `.loc.wiki.bdl` in place of `.loc.narr.bdl`.
+
+<FileTree>
+- world/
+  - places/
+    - elsenmar.loc.wiki.bdl/
+      - en-US.md the page, in the language the story is written in
+      - it-IT.md its translation
+      - touch.json when each was last touched
+      - page.json what is true of the page in every language
+</FileTree>
+
+| Rule | Value |
+| --- | --- |
+| Name | The folder's basename with `.loc.wiki.bdl` removed |
+| Made new | In the folder you pick, with a heading in the language the story is written in and an empty file for every other language |
+| Compiled | Never. A campaign carries no world pages, and none of the pictures only a page shows |
+| Exported | A project export carries it, with the pictures it links |
+
+See [Charts and timelines](/reference/charts-and-timelines/) for the figures a page draws.
+
+### A page's details
+
+`page.json` holds what is true of the page in every language. It is written the first time a detail is set and removed when every detail is cleared, so a page with none has no file. Every key is optional.
+
+```json
+{
+  "version": 1,
+  "labels": ["3f9a0c2e7b1d4a6f8e5c9b2a1d0f7e34"],
+  "aliases": ["The Grey City", "la Città Grigia"],
+  "importance": 3,
+  "storyTime": 1204,
+  "valid": { "from": 1102 },
+  "periods": {
+    "the-reign": { "from": 1180, "to": 1204 }
+  }
+}
+```
+
+| Key | Holds | Read |
+| --- | --- | --- |
+| `version` | `1` | Required. A newer version is refused, and the page's details are shown read-only and never written over |
+| `labels` | Label ids from [`labels.json`](#labels) | Sorted, each once. An id the project has no label for is kept |
+| `aliases` | The subject's other names, in any language | In your order. Trimmed; a blank or a repeat is dropped |
+| `importance` | How much the page matters next to the others | Any number. Absent is `0` |
+| `storyTime` | When in the story the page is set | A whole number in your world's own units |
+| `valid` | When what the page says is true: `from`, `to` | Whole numbers in the same units. `to` is not included. Either may be absent, for open. `from` must be below `to`. An unknown key is refused |
+| `periods` | A section's own interval, keyed by its [anchor](#heading-anchors) | Each value as `valid`. A key that is not an anchor id is refused. A section's period covers its subsections, unless one has its own |
+
+A file that cannot be read, such as one with `from` not below `to` or a fraction for a time, is refused the same way as a newer one, and Messages says why under *World pages*.
+
+### Heading anchors
+
+A heading may end with an anchor, `{#id}`, after a space: `## The reign of Torygg {#the-reign}`. It names the section the same way in every language, which is what `periods` keys on.
+
+| Rule | Value |
+| --- | --- |
+| Id | Lowercase letters and digits, in runs joined by single hyphens: `the-reign`, `war-2` |
+| Where | At the end of an ATX (`#`) heading, with nothing after it but spaces. Never in an underlined heading, and never inside a fenced block |
+| Shown | Never: the preview and **Contents** show the heading's words alone |
+| A repeat | The first heading in the language with the id keeps it. Messages warns about the others |
+| Missing | A `periods` anchor that a language with words has no heading for is warned about against that language. An anchor nothing names is harmless |
+
+### Labels
+
+`.ripple/labels.json` holds the project's labels, edited under **Project settings ▸ Labels**.
+
+```json
+{
+  "version": 1,
+  "labels": [
+    {
+      "id": "3f9a0c2e7b1d4a6f8e5c9b2a1d0f7e34",
+      "name": "kind/place",
+      "color": "1d76db",
+      "description": "Somewhere the story can go"
+    }
+  ]
+}
+```
+
+| Key | Holds | Read |
+| --- | --- | --- |
+| `id` | 32 lowercase hexadecimal characters | Never changes, so a rename touches no page. A label with a missing, malformed or repeated id is left out |
+| `name` | What you call it. A `/` groups labels for people | A label with a blank name, or a name another label has ignoring case, is left out |
+| `color` | Six hexadecimal digits, no `#` | Anything else reads as grey, `808080` |
+| `description` | What the label means | Optional |
+
+A label left out is listed in Messages under *World pages* with the reason; the rest of the file is read. Labels are written sorted by name and are not translated.
+
 ## Version gate
 
-A file from a newer build is refused where it is authored and read as empty where it is a cache. A document the author cannot get back, such as the index, the project settings, a component or a board, stops the app rather than being half-read and written back over. A cache that a walk of the folder rebuilds simply rebuilds. `touch.json` and `lints.json` are caches.
+A file from a newer build is refused where it is authored and read as empty where it is a cache. A document the author cannot get back, such as the index, the project settings, a component or a board, stops the app rather than being half-read and written back over. A cache that a walk of the folder rebuilds simply rebuilds. `touch.json` and `lints.json` are caches; a world page's `page.json` and `labels.json` are documents.
 
 ## Related
 
 - [A project is a folder](/explanation/projects-are-folders/)
 - [Components and entities](/explanation/components-and-entities/)
 - [Passages and translations](/explanation/passages-and-translations/)
+- [World pages, charts and timelines](/explanation/world-pages-and-figures/)
 - [How to create or import a project](/how-to/create-or-import-a-project/)
 - [How to keep a history and back up a project](/how-to/keep-a-history-and-back-up/)
