@@ -1,49 +1,61 @@
-# The maintainers' git hooks — optional for a contributor, since CI runs the
-# same checks on every pull request.
-#
-#   pre-commit install --hook-type pre-commit --hook-type pre-push
+# Setup, once per clone (Git LFS first: the screenshots are in it, and the
+# reverse order silently replaces LFS's own hook):
+#   git lfs install --local --force
+#   pre-commit install --hook-type pre-commit --hook-type pre-push --hook-type commit-msg
+# Optional for a contributor: CI runs tool/check.sh, the same checks, on every
+# pull request.
 #
 # A commit pays for what takes seconds: hygiene, the secret scan, the
-# formatter in check mode and astro check. A push pays for the build.
-#
-# TruffleHog over what is staged, failing on any finding; CI's
-# `.github/workflows/secrets.yml` runs the same scan over everything pushed.
-# The binary is per machine: https://github.com/trufflesecurity/trufflehog/releases
-# or `brew install trufflehog`.
-
+# formatters in check mode and astro check. A push pays for the build.
+# Local hooks run through `bash tool/hook.sh`, which finds node, pnpm and the
+# mise pins however git was started.
 default_stages: [pre-commit]
 
 repos:
   - repo: https://github.com/pre-commit/pre-commit-hooks
-    rev: v5.0.0
+    rev: v5.0.0   # keep current with `pre-commit autoupdate`
     hooks:
-      # Markdown keeps trailing spaces, because two of them are a hard line break.
+      # Markdown is excluded: two trailing spaces are a hard break. The
+      # lockfile is pnpm's output, never edited by hand.
       - id: trailing-whitespace
-        exclude: pnpm-lock\.yaml$|\.(mdx?|svg)$
+        exclude: pnpm-lock\.yaml$|\.mdx?$
       - id: end-of-file-fixer
-        exclude: pnpm-lock\.yaml$|\.svg$
+        # LICENSE-docs is a licence text, kept exactly as committed.
+        exclude: pnpm-lock\.yaml$|^LICENSE-docs$
       - id: check-yaml
       - id: check-json
-        exclude: (^|/)tsconfig\.json$
       - id: check-merge-conflict
       - id: check-case-conflict
       - id: mixed-line-ending
+        args: ['--fix=lf']
       - id: check-added-large-files
-        args: ["--maxkb=1024"]
+        args: ['--maxkb=1024']   # more than this is a decision: LFS or a download step
+
+  - repo: https://github.com/ConnectingTheDots-DCWK/ctd_harness
+    rev: v0.1.4   # keep current with `pre-commit autoupdate`
+    hooks:
+      - id: ctd-commit-msg
+      - id: ctd-branch-name
+      - id: ctd-scan-secrets   # pre-commit stage
+      - id: ctd-lint-claude-md
+      - id: ctd-check-changelog
 
   - repo: local
     hooks:
-      - id: trufflehog
-        name: secret scan
-        entry: bash tool/hook.sh bash tool/trufflehog/scan.sh
+      # Checked, never applied: `biome check --write` (or
+      # `prettier --write`) is a manual step.
+      - id: biome
+        name: biome check
+        entry: bash tool/hook.sh biome check --error-on-warnings --no-errors-on-unmatched --files-ignore-unknown=true
         language: system
-        pass_filenames: false
-        always_run: true
+        files: \.(m?js|ts|css|jsonc?|svg)$
+      # Prettier formats only what Biome cannot parse: .astro (and .mdx,
+      # which .prettierignore keeps out as prose).
       - id: prettier
         name: prettier --check
         entry: bash tool/hook.sh pnpm exec prettier --check --ignore-unknown
         language: system
-        types_or: [astro, ts, javascript, css, json, yaml]
+        files: \.(astro|mdx)$
       - id: astro-check
         name: astro check
         entry: bash tool/hook.sh pnpm --silent check
