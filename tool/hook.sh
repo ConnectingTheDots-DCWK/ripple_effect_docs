@@ -1,43 +1,46 @@
 #!/usr/bin/env bash
-# Runs a pre-commit hook's command with `node`, `pnpm` and `trufflehog` on
-# PATH, however git was started.
+# Runs a local git hook's command with the tools it needs on PATH, however git
+# was started: `bash tool/hook.sh <command> [args...]` in .pre-commit-config.yaml.
 #
-# A terminal has them because a login shell put them on PATH. A git run by an
-# editor launched from the desktop has whatever the desktop session had, which
-# may be none of them. The app repository hit this first: every hook died with
-# "command not found", and VS Code reported the failed push in its stock
-# words, "try Pull first". Nothing was wrong with the remote.
+# A terminal has them because a login shell put them on PATH. Git started from
+# an editor or git GUI launched from the desktop has whatever the desktop
+# session had, so a hook dies with "command not found" and the GUI reports the
+# failed commit or push in its own words. Nothing is wrong with the repository.
 #
-# Looks in the places each installs itself and prepends the first that has
-# it. Prepends rather than replaces, so a PATH that already has one wins.
+# Prepends rather than appends the mise shims, so a pin in mise.toml beats a
+# system copy; other install directories are only used for a tool that is
+# otherwise missing, so a PATH that already has it wins.
+set -euo pipefail
+
 ensure() {
-  local tool=$1; shift
-  command -v "$tool" >/dev/null 2>&1 && return
-  local candidate
-  for candidate in "$@"; do
-    if [ -x "$candidate/$tool" ]; then
-      PATH="$candidate:$PATH"
-      export PATH
-      return
+  tool=$1
+  shift
+  command -v "$tool" >/dev/null 2>&1 && return 0
+  for dir in "$@"; do
+    if [ -x "$dir/$tool" ]; then
+      PATH="$dir:$PATH"
+      return 0
     fi
   done
 }
-# mise's shims first, when this machine has them (the app repository's
-# mise.toml pins pre-commit and trufflehog): a shim runs the pinned version
-# and works with nothing else of mise on PATH.
-shims="${MISE_DATA_DIR:-${XDG_DATA_HOME:-$HOME/.local/share}/mise}/shims"
-if [ -d "$shims" ]; then
-  PATH="$shims:$PATH"
-  export PATH
-fi
-# Node and pnpm from n, pnpm's own installer, Homebrew or Volta.
-ensure node "$HOME/n/bin" /usr/local/bin /opt/homebrew/bin "$HOME/.volta/bin"
-ensure pnpm "$HOME/n/bin" "${PNPM_HOME:-$HOME/.local/share/pnpm}" /usr/local/bin /opt/homebrew/bin "$HOME/.volta/bin"
-ensure trufflehog "$HOME/.local/bin" /usr/local/bin /opt/homebrew/bin "$HOME/go/bin"
 
-# Git exports GIT_DIR to a hook it runs from a worktree, or from the app
-# repository's submodule checkout, and every git a tool below runs then targets
-# that repository instead. The working directory is the checkout; nothing
-# below needs telling where the repository is.
-unset GIT_DIR
+data="${MISE_DATA_DIR:-${XDG_DATA_HOME:-${HOME:-}/.local/share}/mise}"
+[ -d "$data/shims" ] && PATH="$data/shims:$PATH"
+
+# Add a line per toolchain this repository's hooks call.
+ensure mise "${HOME:-}/.local/bin" /opt/homebrew/bin /usr/local/bin
+ensure cargo "${HOME:-}/.cargo/bin"
+ensure fvm "${HOME:-}/fvm/bin" "${HOME:-}/.pub-cache/bin" /opt/homebrew/bin /usr/local/bin
+ensure node "${HOME:-}/n/bin" "${HOME:-}/.volta/bin" /opt/homebrew/bin /usr/local/bin
+ensure pnpm "${HOME:-}/n/bin" "${PNPM_HOME:-${HOME:-}/.local/share/pnpm}" "${HOME:-}/.volta/bin" /opt/homebrew/bin /usr/local/bin
+ensure trufflehog "${HOME:-}/.local/bin" /opt/homebrew/bin /usr/local/bin "${HOME:-}/go/bin"
+export PATH
+
+# Worktree and submodule commits export these; tools then read the wrong repository.
+unset GIT_DIR GIT_INDEX_FILE
+
+command -v "${1:?usage: hook.sh <command> [args...]}" >/dev/null 2>&1 || {
+  echo "hook.sh: '$1' is not on PATH. Run \`mise install\`, or see the install hint in README.md." >&2
+  exit 127
+}
 exec "$@"

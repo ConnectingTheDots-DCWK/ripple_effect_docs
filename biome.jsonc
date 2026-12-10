@@ -1,0 +1,59 @@
+{
+  "$schema": "https://biomejs.dev/schemas/2.5.15/schema.json",
+  "files": {
+    "includes": [
+      "**",
+      "!**/node_modules",
+      "!**/dist",
+      "!**/build",
+      "!**/generated",
+      "!**/*.md",
+      "!**/*.astro",
+      "!**/*.mdx",
+      "!pnpm-lock.yaml",
+      "!.astro",
+      "!.vercel",
+      "!src/node-types.ts"
+    ]
+  },
+  "formatter": {
+    "indentStyle": "tab",
+    "indentWidth": 2,
+    "lineWidth": 100
+  },
+  "javascript": {
+    "formatter": { "quoteStyle": "single", "semicolons": "always" }
+  },
+  "css": {
+    "parser": { "tailwindDirectives": true },
+    "formatter": { "quoteStyle": "single" }
+  },
+  "linter": {
+    "rules": {
+      "preset": "recommended",
+      "style": {
+        // Flags selectors for different elements (sidebar links against contents links,
+        // the light theme root against the dark one); the cascade layers in index.css,
+        // not source order, decide which rule wins here.
+        "noDescendingSpecificity": "off"
+      }
+    }
+  },
+  "overrides": [
+    {
+      // Standalone image files, not inline SVG: the <img> that shows one carries its name.
+      "includes": ["**/*.svg"],
+      "linter": { "rules": { "a11y": { "noSvgWithoutTitle": "off" } } }
+    },
+    {
+      // TODO(2026-12-10): sort these imports once the open pull request that edits
+      // astro.config.mjs has landed; until then the reorder would only be a conflict.
+      "includes": ["astro.config.mjs"],
+      "assist": { "actions": { "source": { "organizeImports": "off" } } }
+    },
+    {
+      "includes": ["biome.jsonc", ".claude/settings.json"],
+      "formatter": { "indentStyle": "space" }
+    }
+  ]
+}
