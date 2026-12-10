@@ -20,7 +20,8 @@ repos:
       - id: trailing-whitespace
         exclude: pnpm-lock\.yaml$|\.mdx?$
       - id: end-of-file-fixer
-        exclude: pnpm-lock\.yaml$
+        # LICENSE-docs is a licence text, kept exactly as committed.
+        exclude: pnpm-lock\.yaml$|^LICENSE-docs$
       - id: check-yaml
       - id: check-json
       - id: check-merge-conflict
