@@ -52,7 +52,7 @@ These are how a game, an app or a page plays a campaign exported from the editor
 
 [github.com/pydantic/monty](https://github.com/pydantic/monty) · MIT
 
-`monty` is a sandboxed Python interpreter written in Rust by the pydantic team, and it is how a Script node, a `{{ … }}` span in a passage and the console run Python at all. Our thanks to [runyaga](https://github.com/runyaga), whose [`dart_monty`](https://pub.dev/packages/dart_monty) first brought the interpreter to Dart. The engine links the interpreter directly, and a runaway script is stopped at its deadline.
+`monty` is a sandboxed Python interpreter written in Rust by the pydantic team, and it is how a Script node, a `{{ … }}` span in a passage and the console run Python at all. The engine links the interpreter directly, and a runaway script is stopped at its deadline.
 
 The interpreter is a subset of Python: no filesystem, no network, no `class`, and a standard library that is a short list. That restriction is what makes it safe to run a stranger's story. [Python in a story](/explanation/python-in-a-story/) explains the trade, [The sandbox and its limits](/reference/python/sandbox/) says what it allows, and the [Python reference](/reference/python/) lists what the app binds into it.
 

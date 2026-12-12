@@ -52,7 +52,7 @@ Sono il modo in cui un gioco, un'app o una pagina web esegue una campagna esport
 
 [github.com/pydantic/monty](https://github.com/pydantic/monty) · MIT
 
-`monty` è un interprete Python in sandbox scritto in Rust dal team di pydantic, ed è il modo in cui una scheda Script, uno span `{{ … }}` in un passaggio e la console eseguono Python. Un ringraziamento a [runyaga](https://github.com/runyaga), il cui [`dart_monty`](https://pub.dev/packages/dart_monty) ha portato per primo l'interprete in Dart. Il motore collega l'interprete direttamente, e uno script fuori controllo viene fermato alla sua scadenza.
+`monty` è un interprete Python in sandbox scritto in Rust dal team di pydantic, ed è il modo in cui una scheda Script, uno span `{{ … }}` in un passaggio e la console eseguono Python. Il motore collega l'interprete direttamente, e uno script fuori controllo viene fermato alla sua scadenza.
 
 L'interprete è un sottoinsieme di Python: niente filesystem, niente rete, niente `class`, e una libreria standard ridotta a un breve elenco. Questa restrizione è ciò che rende sicuro eseguire la storia di uno sconosciuto. [Python in una storia](/it/explanation/python-in-a-story/) spiega il compromesso, [La sandbox e i suoi limiti](/it/reference/python/sandbox/) dice cosa consente, e il [riferimento Python](/it/reference/python/) elenca cosa l'app vi rende disponibile.
 
