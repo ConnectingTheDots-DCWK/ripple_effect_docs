@@ -20,10 +20,11 @@ Tre tipi sono JSON con un nome che ne indica il genere dentro `.json`, così gli
 | `*.soundscape.json` | Un soundscape: una timeline di clip che un passaggio riproduce |
 | `*.fsm.mmd` | Una state machine, come `stateDiagram-v2` di mermaid |
 | `*.loc.narr.bdl/` | Un passaggio in più lingue: una cartella di normali file `.md` |
+| `*.loc.wiki.bdl/` | Una pagina del mondo in più lingue, strutturata come un passaggio |
 | `*.py` | Uno script che una scheda Script esegue |
 | `.ripple/` | I dati di servizio dell'app |
 
-Ogni file di cui l'app è proprietaria porta un `version` intero, tranne tre. Uno script è un file `.py` e una state machine è un diagramma mermaid la cui intestazione è la sua versione, perché nessuno dei due è in un formato nostro. Nemmeno un passaggio Markdown ne porta una; la porta il `touch.json` nella sua cartella.
+Ogni file di cui l'app è proprietaria porta un `version` intero, tranne tre. Uno script è un file `.py` e una state machine è un diagramma mermaid la cui intestazione è la sua versione, perché nessuno dei due è in un formato nostro. Nemmeno un passaggio Markdown o una pagina del mondo ne portano una; la porta il `touch.json` nella sua cartella. Un grafico o una cronologia dentro una pagina del mondo porta la propria; vedi [Grafici e cronologie](/it/reference/charts-and-timelines/).
 
 Un percorso all'interno di un file è misurato dalla radice del progetto, con barre dirette, e non contiene mai `..`, tranne un collegamento nel testo di un passaggio (vedi [Passaggi](#passaggi)). Un percorso esterno al progetto è scritto in forma assoluta. Lo stato per cartella in `.ripple/` è scritto con percorsi relativi e ordinati.
 
@@ -40,6 +41,7 @@ Nulla di ciò che l'app conserva su un progetto viene scritto dentro la tua stor
     - cvars.json le variabili di console dichiarate dal progetto
     - callbacks.json le callback dell'host dichiarate dal progetto
     - dictionary.json le parole aggiunte al dizionario ortografico
+    - labels.json le etichette delle pagine del mondo
     - lints.json le diagnostiche a cui l'autore ha risposto
     - saves/ sessioni di gioco in pausa e con segnalibro
     - export/ profili di esportazione
@@ -69,6 +71,7 @@ Nulla di ciò che l'app conserva su un progetto viene scritto dentro la tua stor
 | `cvars.json` | Le variabili di console dichiarate dal progetto. Vedi [Dichiarazioni delle variabili di console](/it/reference/console-variable-declarations/) | Viaggia con il progetto |
 | `callbacks.json` | I callback dell'host con nome: un nome, un evento e ciò a cui l'evento è destinato. Vedi [Callback dell'host](/it/reference/host-callbacks/) | Viaggia con il progetto |
 | `dictionary.json` | Le parole aggiunte al dizionario ortografico, in ordine alfabetico. Una versione più recente viene rifiutata e mai sovrascritta. Vedi [Come controllare ortografia e grammatica](/it/how-to/check-spelling-and-grammar/) | Viaggia con il progetto |
+| `labels.json` | Le etichette delle pagine del mondo. Vedi [Etichette](#etichette). Una versione più recente viene rifiutata e mai sovrascritta | Viaggia con il progetto |
 | `lints.json` | Ciò a cui l'autore ha risposto riguardo alle lavagne, per una scheda e una regola, con chiave il nome del lint. Scritto anche quando è vuoto. Non catalogato. Una versione che questa build non conosce, o un file che non ha questa forma, si legge come nessuna risposta data, quindi l'avviso ritorna | Viaggia con il progetto |
 | `saves/` | Sessioni di gioco in pausa e con segnalibro, un file per slot | Ignorato dal controllo di versione integrato: una sessione di gioco è un fatto sulla tua lettura, non sulla storia |
 | `export/` | Profili di esportazione, come `<name>.profile.json`. Vedi [Opzioni di esportazione e contenuto del bundle](/it/reference/export-options/) | Viaggia con il progetto |
@@ -92,6 +95,7 @@ Nulla di ciò che l'app conserva su un progetto viene scritto dentro la tua stor
 | `component` | `*.component.json` | Suffisso |
 | `script` | `*.py` | Estensione |
 | `narrationBundle` | `*.loc.narr.bdl/`, una directory | Suffisso |
+| `wikiPage` | `*.loc.wiki.bdl/`, una directory | Suffisso |
 | `machine` | `*.fsm.mmd` | Suffisso |
 | `soundscape` | `*.soundscape.json` | Suffisso |
 | `audio` | Un'estensione audio; vedi [Tipi di visualizzatore](#tipi-di-visualizzatore) | Estensione |
@@ -114,6 +118,7 @@ I visualizzatori riconoscono un file dal solo nome, in minuscolo. I suffissi com
 | `component` | `.component.json` |
 | `soundscape` | `.soundscape.json` |
 | `narrationBundle` | `.loc.narr.bdl` |
+| `wikiPage` | `.loc.wiki.bdl` |
 | `machine` | `.fsm.mmd` |
 | `script` | `.py` |
 | `pdf` | `.pdf` |
@@ -178,7 +183,7 @@ Uno slot `asset` o `componentRef` memorizza il percorso. Il suo chip è contrass
 
 ## Passaggi
 
-Un passaggio su disco è un passaggio localizzato: una cartella, l'unico tipo di file nostro che è una directory, che l'app mostra come un unico documento.
+Un passaggio su disco è un passaggio localizzato: una cartella, che l'app mostra come un unico documento. Un passaggio e una [pagina del mondo](#pagine-del-mondo) sono gli unici tipi di file nostri che sono directory.
 
 <FileTree>
 - chapters/
@@ -204,14 +209,107 @@ Un passaggio su disco è un passaggio localizzato: una cartella, l'unico tipo di
 
 Vedi [Passaggi, scelte, lingue e tempo di lettura](/it/reference/passages/) per ciò che contiene un passaggio.
 
+## Pagine del mondo
+
+Una pagina del mondo è strutturata esattamente come un passaggio, e ogni regola della tabella qui sopra vale anche per lei, con `.loc.wiki.bdl` al posto di `.loc.narr.bdl`.
+
+<FileTree>
+- world/
+  - places/
+    - elsenmar.loc.wiki.bdl/
+      - en-US.md la pagina, nella lingua in cui è scritta la storia
+      - it-IT.md la sua traduzione
+      - touch.json quando ciascuna è stata toccata l'ultima volta
+      - page.json ciò che è vero della pagina in ogni lingua
+</FileTree>
+
+| Regola | Valore |
+| --- | --- |
+| Nome | Il nome della cartella senza `.loc.wiki.bdl` |
+| Appena creata | Nella cartella che scegli, con un titolo nella lingua in cui è scritta la storia e un file vuoto per ogni altra lingua |
+| Compilata | Mai. Una campagna non contiene pagine del mondo, né le immagini che mostra solo una pagina |
+| Esportata | Un'esportazione del progetto la porta con sé, con le immagini a cui rimanda |
+
+Vedi [Grafici e cronologie](/it/reference/charts-and-timelines/) per le figure che disegna una pagina.
+
+### I dettagli di una pagina
+
+`page.json` contiene ciò che è vero della pagina in ogni lingua. Viene scritto la prima volta che si imposta un dettaglio e rimosso quando si cancellano tutti, quindi una pagina senza dettagli non ha il file. Ogni chiave è facoltativa.
+
+```json
+{
+  "version": 1,
+  "labels": ["3f9a0c2e7b1d4a6f8e5c9b2a1d0f7e34"],
+  "aliases": ["la Città Grigia", "The Grey City"],
+  "importance": 3,
+  "storyTime": 1204,
+  "valid": { "from": 1102 },
+  "periods": {
+    "the-reign": { "from": 1180, "to": 1204 }
+  }
+}
+```
+
+| Chiave | Contiene | Lettura |
+| --- | --- | --- |
+| `version` | `1` | Obbligatoria. Una versione più recente viene rifiutata, e i dettagli della pagina sono mostrati in sola lettura e mai sovrascritti |
+| `labels` | Id di etichette da [`labels.json`](#etichette) | Ordinati, ciascuno una volta. Un id per cui il progetto non ha un'etichetta viene conservato |
+| `aliases` | Gli altri nomi del soggetto, in qualsiasi lingua | Nel tuo ordine. Senza spazi ai lati; un vuoto o una ripetizione vengono scartati |
+| `importance` | Quanto conta la pagina rispetto alle altre | Un numero qualsiasi. Assente vale `0` |
+| `storyTime` | Quando si colloca la pagina nella storia | Un numero intero nelle unità del tuo mondo |
+| `valid` | Quando è vero ciò che dice la pagina: `from`, `to` | Numeri interi nelle stesse unità. `to` è escluso. Ciascuno può mancare, per «aperto». `from` deve essere minore di `to`. Una chiave sconosciuta viene rifiutata |
+| `periods` | L'intervallo proprio di una sezione, con chiave la sua [ancora](#ancore-dei-titoli) | Ogni valore come `valid`. Una chiave che non è un id di ancora viene rifiutata. Il periodo di una sezione copre le sue sottosezioni, a meno che una non abbia il proprio |
+
+Un file che non si può leggere, per esempio con `from` non minore di `to` o una frazione per un tempo, viene rifiutato come uno più recente, e Messaggi dice perché sotto *Pagine del mondo*.
+
+### Ancore dei titoli
+
+Un titolo può terminare con un'ancora, `{#id}`, dopo uno spazio: `## Il regno di Torygg {#the-reign}`. Dà alla sezione lo stesso nome in ogni lingua, ed è ciò su cui si basano le chiavi di `periods`.
+
+| Regola | Valore |
+| --- | --- |
+| Id | Lettere minuscole e cifre, in gruppi uniti da trattini singoli: `the-reign`, `war-2` |
+| Dove | Alla fine di un titolo ATX (`#`), seguita solo da spazi. Mai in un titolo sottolineato, e mai dentro un blocco recintato |
+| Mostrata | Mai: l'anteprima e l'**Indice** mostrano solo le parole del titolo |
+| Ripetuta | Il primo titolo della lingua con quell'id lo tiene. Messaggi avvisa degli altri |
+| Mancante | Un'ancora di `periods` che una lingua con del testo non ha in nessun titolo viene segnalata per quella lingua. Un'ancora che nulla nomina è innocua |
+
+### Etichette
+
+`.ripple/labels.json` contiene le etichette del progetto, modificate in **Impostazioni progetto ▸ Etichette**.
+
+```json
+{
+  "version": 1,
+  "labels": [
+    {
+      "id": "3f9a0c2e7b1d4a6f8e5c9b2a1d0f7e34",
+      "name": "tipo/luogo",
+      "color": "1d76db",
+      "description": "Un posto dove la storia può andare"
+    }
+  ]
+}
+```
+
+| Chiave | Contiene | Lettura |
+| --- | --- | --- |
+| `id` | 32 caratteri esadecimali minuscoli | Non cambia mai, quindi rinominare non tocca nessuna pagina. Un'etichetta con un id mancante, malformato o ripetuto viene esclusa |
+| `name` | Come la chiami. Una `/` raggruppa le etichette per le persone | Un'etichetta con un nome vuoto, o con un nome che un'altra ha già senza distinguere le maiuscole, viene esclusa |
+| `color` | Sei cifre esadecimali, senza `#` | Qualsiasi altra cosa vale grigio, `808080` |
+| `description` | Cosa significa l'etichetta | Facoltativa |
+
+Un'etichetta esclusa è elencata in Messaggi sotto *Pagine del mondo* con il motivo; il resto del file viene letto. Le etichette sono scritte in ordine di nome e non vengono tradotte.
+
 ## Soglia di versione
 
-Un file di una build più recente viene rifiutato dove è scritto dall'autore e letto come vuoto dove è una cache. Un documento che l'autore non può riavere, come l'indice, le impostazioni del progetto, un componente o una lavagna, ferma l'app invece di essere letto a metà e riscritto sopra. Una cache che una scansione della cartella ricostruisce, semplicemente si ricostruisce. `touch.json` e `lints.json` sono cache.
+Un file di una build più recente viene rifiutato dove è scritto dall'autore e letto come vuoto dove è una cache. Un documento che l'autore non può riavere, come l'indice, le impostazioni del progetto, un componente o una lavagna, ferma l'app invece di essere letto a metà e riscritto sopra. Una cache che una scansione della cartella ricostruisce, semplicemente si ricostruisce. `touch.json` e `lints.json` sono cache; il `page.json` di una pagina del mondo e `labels.json` sono documenti.
 
 ## Vedi anche
 
 - [Un progetto è una cartella](/it/explanation/projects-are-folders/)
 - [Componenti ed entità](/it/explanation/components-and-entities/)
 - [Passaggi e traduzioni](/it/explanation/passages-and-translations/)
+- [Pagine del mondo, grafici e cronologie](/it/explanation/world-pages-and-figures/)
 - [Come creare o importare un progetto](/it/how-to/create-or-import-a-project/)
 - [Come tenere una cronologia e fare il backup di un progetto](/it/how-to/keep-a-history-and-back-up/)
