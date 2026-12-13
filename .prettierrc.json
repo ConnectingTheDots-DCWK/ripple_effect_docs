@@ -1,7 +1,8 @@
 {
 	"printWidth": 100,
+	"tabWidth": 2,
 	"useTabs": true,
 	"singleQuote": true,
-	"plugins": ["prettier-plugin-astro"],
-	"overrides": [{ "files": ["*.yml", "*.yaml"], "options": { "singleQuote": false } }]
+	"semi": true,
+	"plugins": ["prettier-plugin-astro"]
 }

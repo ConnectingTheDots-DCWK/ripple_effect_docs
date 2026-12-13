@@ -1,0 +1,35 @@
+# Baseline for every ConnectingTheDots repository; add per-language sections below.
+root = true
+
+[*]
+charset = utf-8
+end_of_line = lf
+insert_final_newline = true
+trim_trailing_whitespace = true
+indent_style = space
+indent_size = 4
+
+# Two trailing spaces are a hard break in Markdown.
+[*.md]
+trim_trailing_whitespace = false
+
+[*.{yml,yaml,json,jsonc,toml,csproj,props,targets,dart,js,mjs,cjs,ts,tsx,css,html}]
+indent_size = 2
+
+[Makefile]
+indent_style = tab
+
+# Windows scripts keep their native line endings.
+[*.{bat,cmd}]
+end_of_line = crlf
+
+# Repository override: the site's code is tab-indented (biome.jsonc, .prettierrc.json
+# say the same). TODO(2026-12-10): move to the shared 2-space indent in one
+# reformat-only commit, listed in .git-blame-ignore-revs, once the open content
+# pull requests have landed; then delete this section.
+[*.{astro,ts,mjs,js,css,json}]
+indent_style = tab
+
+# A copy of the harness template, kept byte for byte.
+[.claude/settings.json]
+indent_style = space

@@ -1,0 +1,11 @@
+# Tool pins, the one place each version is written; hooks and CI read this file.
+# `mise trust && mise install` once per clone. Node and pnpm are package.json's
+# (`engines`, `packageManager`), which CI's setup actions read; Prettier and
+# Astro are the lockfile's.
+[tools]
+# Secret scan run by the pre-commit hook and, through secrets.yml, in CI.
+"aqua:trufflesecurity/trufflehog" = "3.100.1"
+"aqua:pre-commit/pre-commit" = "4.7.0"
+# Formatter and linter for everything it parses (tool/check.sh, the biome hook).
+# A pin here rather than a devDependency, and the same version as biome.json's $schema.
+"aqua:biomejs/biome" = "2.5.15"

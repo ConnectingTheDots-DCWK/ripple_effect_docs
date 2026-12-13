@@ -1,14 +1,29 @@
-# Weekly and grouped, so a week's updates are a few pull requests rather than
-# one per package. Nothing deploys on a merge (vercel.json), so an update is
-# live only after the next `vercel --prod`.
-
+# Weekly, grouped updates. The prefix carries the whole commit convention head
+# (it ends in an emoji, so Dependabot adds no colon) and there is no
+# `include: scope`, so bot commits pass the commit-msg check:
+# "chore(deps): ⬆️ Bump ...". Labels must already exist in the repository.
+# Security updates are switched on in repository settings, not here.
+# Nothing deploys on a merge (vercel.json), so an update is live only after
+# the next `vercel --prod`.
 version: 2
 updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    open-pull-requests-limit: 3
+    groups:
+      actions:
+        patterns: ["*"]
+    commit-message:
+      prefix: "ci(deps): ⬆️"
+    labels: ["Department: Dependencies", "Department: CI/CD", "Type: Maintenance"]
+
   - package-ecosystem: npm
     directory: /
-    schedule: { interval: weekly, day: monday }
+    schedule: {interval: weekly, day: monday}
     open-pull-requests-limit: 3
-    labels: ["Department: Dependencies", "Type: Maintenance"]
     groups:
       astro:
         patterns: ["astro", "@astrojs/*", "starlight-*"]
@@ -19,11 +34,6 @@ updates:
       dev:
         dependency-type: development
         update-types: [minor, patch]
-
-  - package-ecosystem: github-actions
-    directory: /
-    schedule: { interval: weekly, day: monday }
-    labels: ["Department: Dependencies", "Department: CI/CD", "Type: Maintenance"]
-    groups:
-      actions:
-        patterns: ["*"]
+    commit-message:
+      prefix: "chore(deps): ⬆️"
+    labels: ["Department: Dependencies", "Type: Maintenance"]

@@ -24,12 +24,12 @@ pnpm dev          # http://localhost:4321
 Before opening a pull request:
 
 ```sh
-pnpm exec prettier --check .
-pnpm check        # astro check
-pnpm build
+bash tool/check.sh   # Biome, Prettier, astro check and the build
 ```
 
-The same three run on every pull request.
+The same check runs on every pull request. Biome is pinned in `mise.toml`:
+`mise install` once (see [mise](https://mise.jdx.dev)), or have `biome` on
+your PATH.
 
 ## Where things are
 
