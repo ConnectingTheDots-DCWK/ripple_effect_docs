@@ -681,8 +681,8 @@ rule](/how-to/write-a-style-rule/).
 
 The project's spelling dictionary and its style rules, as cheaply as the
 question allows. Bare, it answers how many words the dictionary holds and
-every rule by name with whether it compiles — never the words themselves.
-Pass `find` to look words up, and `rule` to read one rule's source with how
+every rule by name with whether it compiles and, as `off`, the kinds of
+document it is switched off for — never the words themselves. Pass `find` to look words up, and `rule` to read one rule's source with how
 its own tests fare. There is no call that lists the whole dictionary, on
 purpose: `dictionary_edit` adds and removes without it.
 
@@ -693,9 +693,12 @@ purpose: `dictionary_edit` adds and removes without it.
 
 ### `grammar_check`
 
-What the checker underlines in one passage or one Markdown note, as the
-editor would: with the project's dictionary, the names it declares and its
-own style rules, and with the Python in the prose left out. Each finding is
+What the checker underlines in one passage, world page or Markdown note, as
+the editor would: with the project's dictionary, the names it declares and
+its own style rules, and with the Python in the prose left out. A style rule
+the author switched off for that kind of document is skipped there, as the
+editor skips it, and the answer names the `scope` checked — `narration`,
+`wiki` or `notes` — and the rules it left out. Each finding is
 its line and column, the words, its tier and Harper's kind, Harper's message,
 and the suggestions already applied — the text to put in place of the words.
 Ask when you want it, after writing a passage or before a review, rather
@@ -704,9 +707,9 @@ answer says so when there are some.
 
 | Argument | | What |
 | --- | --- | --- |
-| `passage` | | The passage. Give this or `note`. |
+| `passage` | | The passage or world page. Give this or `note`. |
 | `note` | | A Markdown note, by its project-relative path, read as the project's default language. |
-| `locale` | | Which of a passage's languages to check. Omit for every English one it has; one that is not English is listed as not checked. |
+| `locale` | | Which of a passage's or a page's languages to check. Omit for every English one it has; one that is not English is listed as not checked. |
 | `tiers` | | Only these: `spelling` (red in the editor), `grammar` (amber), `style` (blue). Omit for all three. |
 | `limit` | | At most this many findings in each language, from the top. Defaults to 50; the answer says how many more there were. |
 
@@ -732,13 +735,16 @@ many of its own `test` and `allows` lines pass, with what each failing one
 expected and got. **A rule that does not compile is refused** unless
 `allowBroken` is true, which saves it anyway as the editor's *Save anyway*
 does; it is then listed in Messages until it compiles, and the write posts a
-caution. Two rules may not share a name in different cases.
+caution. Two rules may not share a name in different cases. A rule is on
+for every kind of document until `off` says otherwise; the answer says where
+it is off.
 
 | Argument | | What |
 | --- | --- | --- |
 | `name` | required | The rule's name, which is its file: letters, digits, `_` and `-`, starting with a letter or a digit, up to 64. |
 | `source` | required | The whole rule — see [What a rule says](/how-to/write-a-style-rule/#what-a-rule-says). |
 | `allowBroken` | | Save a rule that does not compile. Off by default; a broken rule catches nothing. |
+| `off` | | The kinds of document the rule is not checked in: `narration` (passages), `wiki` (world pages), `notes`. Replaces what it was, and `[]` turns it on everywhere. Omit to leave it as it is. |
 
 ### `style_rule_delete`
 
