@@ -5,7 +5,7 @@ description: Teach the checker your project's house style in Weir — name a rul
 
 import { Steps } from '@astrojs/starlight/components';
 
-A style rule is a check of your own: a phrase to look for, what to say about it, and what to suggest instead. It is written in Weir, the rule language of Harper, the spelling checker, and it applies to every English passage and note in the project. What it catches is underlined like any other finding, and its suggestion is in the menu.
+A style rule is a check of your own: a phrase to look for, what to say about it, and what to suggest instead. It is written in Weir, the rule language of Harper, the spelling checker, and it applies to every English passage, world page and note in the project unless you switch it off for one of them. What it catches is underlined like any other finding, and its suggestion is in the menu.
 
 ## Write a rule
 
@@ -48,6 +48,12 @@ The rest of the language, from parts of speech to exceptions, is on Harper's [We
 - **The rule does not compile.** The line under the editor says why, in the checker's English, and **Save** becomes **Save anyway**. A rule saved like that is marked in red on the *Writing* page and listed in Messages until it compiles; the other rules go on working.
 
 A rule is a file, `.ripple/style/<name>.weir`, and can be edited in any text editor as well. The app picks up a change made there.
+
+## Switch a rule off for one kind of document
+
+A world's reference pages and its story often follow different rules. On the *Writing* page each rule has a box for *Passages*, *World pages* and *Notes*: untick one and the rule stops checking that kind of document, then Save the settings. Open editors update at once.
+
+Where a rule is off is kept in `.ripple/style.json`, beside the rules, so it travels with the project.
 
 ## Delete a rule
 

@@ -5,7 +5,7 @@ description: Insegna al controllo lo stile del tuo progetto in Weir — dai un n
 
 import { Steps } from '@astrojs/starlight/components';
 
-Una regola di stile è un controllo tuo: una frase da cercare, cosa dirne e cosa suggerire al suo posto. Si scrive in Weir, il linguaggio di regole di Harper, il controllo ortografico, e vale per ogni passaggio e nota in inglese del progetto. Ciò che trova viene sottolineato come qualsiasi altra segnalazione, e il suo suggerimento è nel menu.
+Una regola di stile è un controllo tuo: una frase da cercare, cosa dirne e cosa suggerire al suo posto. Si scrive in Weir, il linguaggio di regole di Harper, il controllo ortografico, e vale per ogni passaggio, pagina del mondo e nota in inglese del progetto, a meno che tu non la spenga per uno di questi. Ciò che trova viene sottolineato come qualsiasi altra segnalazione, e il suo suggerimento è nel menu.
 
 ## Scrivere una regola
 
@@ -50,6 +50,12 @@ Il resto del linguaggio, dalle parti del discorso alle eccezioni, è nella pagin
 - **La regola non si compila.** La riga sotto l'editor dice perché, nell'inglese del controllo, e **Salva** diventa **Salva comunque**. Una regola salvata così è segnata in rosso nella pagina *Scrittura* ed elencata nei Messaggi finché non si compila; le altre regole continuano a funzionare.
 
 Una regola è un file, `.ripple/style/<nome>.weir`, e si può modificare anche con qualsiasi editor di testo. L'app vede una modifica fatta lì.
+
+## Spegnere una regola per un tipo di documento
+
+Le pagine di riferimento di un mondo e la sua storia seguono spesso regole diverse. Nella pagina *Scrittura* ogni regola ha una casella per *Passaggi*, *Pagine del mondo* e *Note*: togli la spunta e la regola smette di controllare quel tipo di documento, poi salva le impostazioni. Gli editor aperti si aggiornano subito.
+
+Dove una regola è spenta è salvato in `.ripple/style.json`, accanto alle regole, così viaggia con il progetto.
 
 ## Eliminare una regola
 

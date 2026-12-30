@@ -40,6 +40,7 @@ Nothing the app keeps about a project is written into your story. It lives in `.
     - cvars.json the console variables the project declares
     - callbacks.json the host callbacks the project declares
     - dictionary.json the words added to the spelling dictionary
+    - style.json where each style rule is switched off
     - lints.json the diagnostics the author has answered
     - saves/ paused and bookmarked playthroughs
     - export/ export profiles
@@ -69,6 +70,7 @@ Nothing the app keeps about a project is written into your story. It lives in `.
 | `cvars.json` | The console variables the project declares. See [Console variable declarations](/reference/console-variable-declarations/) | Travels |
 | `callbacks.json` | The named host callbacks: a name, an event and what the event is aimed at. See [Host callbacks](/reference/host-callbacks/) | Travels |
 | `dictionary.json` | The words added to the spelling dictionary, in sorted order. A newer version is refused and never written over. See [How to check spelling and grammar](/how-to/check-spelling-and-grammar/) | Travels |
+| `style.json` | Where each style rule is switched off: passages, world pages or notes. Only the exceptions are written, so a rule is on everywhere until a box is unticked. Not written while every rule is on everywhere. A newer version is refused and never written over. See [How to write a style rule](/how-to/write-a-style-rule/) | Travels |
 | `lints.json` | What the author has answered about the boards, for one card and one rule, keyed by lint name. Written even when empty. Not catalogued. A version this build does not know, or a file that is not this shape, reads as nothing answered, so the warning returns | Travels |
 | `saves/` | Paused and bookmarked playthroughs, one file a slot | Ignored by the built-in version control: a playthrough is a fact about your reading, not about the story |
 | `export/` | Export profiles, as `<name>.profile.json`. See [Export options and bundle contents](/reference/export-options/) | Travels |
